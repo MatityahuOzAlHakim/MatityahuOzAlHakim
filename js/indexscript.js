@@ -8,7 +8,7 @@ const BOOKS = [
     idioma: "Português",
     sinopse: "Sem Sinopse.",
     capaImagem: "assets/imgs/Alma_Ardente.jpeg",
-    corCapa: "linear-gradient(160deg, #131e2c 0%, #6e5020 72%, #0b121b 100%)"
+    corCapa: "linear-gradient(160deg, #1b3b30 0%, #2b5b4a 68%, #0b121b 100%)"
   },
   {
     id: "o_sublime",
@@ -19,7 +19,7 @@ const BOOKS = [
     idioma: "Português & ecos judaico-árabes",
     sinopse: "Sem sinopse",
     capaImagem: "assets/imgs/O_Sublime.jpeg",
-    corCapa: "linear-gradient(160deg, #5a1118 0%, #a81e2b 65%, #0b121b 100%)"
+    corCapa: "linear-gradient(160deg, #131e2c 0%, #6e5020 72%, #0b121b 100%)"
   },
   {
     id: "a_graça_de_al-aʿlā",
@@ -30,7 +30,7 @@ const BOOKS = [
     idioma: "Português",
     sinopse: "Sem Sinopse.",
     capaImagem: "assets/imgs/A_Graça_de_Al-Aʿlā.jpeg",
-    corCapa: "linear-gradient(160deg, #1b3b30 0%, #2b5b4a 68%, #0b121b 100%)"
+    corCapa: "linear-gradient(160deg, #5a1118 0%, #a81e2b 65%, #0b121b 100%)"
   }
   ,
   {
