@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diwan das Margens — Poesia & Livros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/indexstyle.css" />
+  <script src="js/indexscript.js" defer></script>
+</head>
+<body>
+  <div class="faixa-geometrica" aria-hidden="true"></div>
+
+  <header class="topo">
+    <div class="container topo-inner">
+      <a class="marca" href="#topo">
+        <img class="marca-logo" src="assets/imgs/logo.png" alt="Emblema da lira, espada e rosa" />
+        <span class="author">Matityahu Oz Al Hakim</span>
+        <span class="marca-caligrafia" aria-hidden="true">דיואן · ديوان</span>
+      </a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="#livros">Livros</a>
+        <a href="#poemas">Poemas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Primeira página: Carrossel de livros -->
+    <section id="livros" class="hero-carrossel container" aria-label="Carrossel de livros">
+      <div class="hero-cabecalho">
+        <span class="epigrafe">Cadernos de Poesia · Entre Margens</span>
+        <h1>Onde a memória do Levante respira em verso</h1>
+        <p class="hero-sub">Escolha um livro no carrossel para abrir os seus cadernos, atravessar ecos judaico-árabes e ler os poemas reunidos.</p>
+      </div>
+
+      <div class="carrossel-palco" id="carrossel" tabindex="0">
+        <div class="slide-grid" id="slideConteudo"></div>
+      </div>
+
+      <div class="carrossel-controles">
+        <div class="setas">
+          <button class="seta" id="btnAnterior" type="button" aria-label="Livro anterior">←</button>
+          <button class="seta" id="btnProximo" type="button" aria-label="Próximo livro">→</button>
+        </div>
+        <div class="indicadores" id="indicadores" role="tablist" aria-label="Selecionar livro"></div>
+      </div>
+    </section>
+
+    <!-- Poemas -->
+    <section id="poemas" class="secao container">
+      <div class="secao-topo">
+        <div>
+          <span class="epigrafe">Antologia</span>
+          <h2>Poemas</h2>
+        </div>
+        <div class="filtros">
+          <div id="filtrosLivro" class="filtros"></div>
+          <input id="campoBusca" class="busca" type="search" placeholder="Buscar título ou verso..." aria-label="Buscar poemas" />
+        </div>
+      </div>
+      <div class="grade-poemas" id="gradePoemas"></div>
+    </section>
+  </main>
+
+  <dialog class="leitor" id="modalLeitor">
+    <span class="poema-livro" id="modalLivro"></span>
+    <h3 class="poema-titulo" id="modalTitulo" style="font-size: 2rem;"></h3>
+    <div class="leitor-verso" id="modalVersos"></div>
+    <button class="btn btn-primario" id="fecharModal" type="button">Fechar leitura</button>
+  </dialog>
+
+  <footer>
+    Feito para guardar versos entre pátios, especiarias e bibliotecas da memória.
+  </footer>
+</body>
+</html>

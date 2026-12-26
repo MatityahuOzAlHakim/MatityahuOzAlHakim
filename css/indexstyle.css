@@ -1,0 +1,525 @@
+:root {
+  --fundo-noite: #0b121b;
+  --superficie-noite: #131e2c;
+  --superficie-elevada: #1a283a;
+  --ouro-claro: #dfb967;
+  --ouro: #b78b3b;
+  --bronze: #6e5020;
+  --rosa-carmesim: #a81e2b;
+  --verde-folha: #2b5b4a;
+  --aco-claro: #dce2e8;
+  --couro: #7a5338;
+  --pergaminho-suave: #efe6d5;
+  --borda: rgba(223, 185, 103, 0.24);
+  --sombra: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 14% 8%, rgba(183, 139, 59, 0.14), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(168, 30, 43, 0.12), transparent 40%),
+    var(--fundo-noite);
+  color: var(--aco-claro);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Faixa geométrica inspirada em mashrabiya e estrelas de 8 pontas */
+.faixa-geometrica {
+  height: 11px;
+  background-color: var(--superficie-noite);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(223, 185, 103, 0.48) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(-45deg, rgba(223, 185, 103, 0.48) 0 2px, transparent 2px 12px);
+  border-bottom: 1px solid var(--bronze);
+}
+
+header.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba(11, 18, 27, 0.9);
+  border-bottom: 1px solid var(--borda);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.topo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ouro-claro);
+}
+
+.marca-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--fundo-noite);
+}
+
+.author {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.marca-caligrafia {
+  font-family: "Amiri", serif;
+  font-size: 1.28rem;
+  color: var(--ouro);
+}
+
+nav.menu {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav.menu a, .btn {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  border: 1px solid var(--borda);
+  color: var(--aco-claro);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+nav.menu a:hover, .btn:hover {
+  border-color: var(--ouro-claro);
+  background: rgba(223, 185, 103, 0.12);
+  color: var(--ouro-claro);
+}
+
+.btn-primario {
+  background: var(--rosa-carmesim);
+  color: #fff7f2;
+  border-color: var(--rosa-carmesim);
+  font-weight: 600;
+}
+
+.btn-primario:hover {
+  background: #be2433;
+  border-color: var(--ouro-claro);
+  color: #ffffff;
+}
+
+/* Primeira página: Hero + Carrossel de Livros */
+.hero-carrossel {
+  padding: 44px 0 64px;
+}
+
+.hero-cabecalho {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 32px;
+}
+
+.epigrafe {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+  margin: 0 0 12px;
+  color: #fff6e5;
+  font-weight: 600;
+}
+
+.hero-sub {
+  margin: 0;
+  color: var(--aco-claro);
+  font-size: 1.02rem;
+}
+
+.carrossel-palco {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--superficie-noite), var(--fundo-noite));
+  color: var(--aco-claro);
+  padding: 36px;
+  box-shadow: var(--sombra);
+  border: 1px solid rgba(223, 185, 103, 0.36);
+  overflow: hidden;
+}
+
+.carrossel-palco::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(183, 139, 59, 0.28);
+  pointer-events: none;
+}
+
+.slide-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) 1fr;
+  gap: 36px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.capa-livro {
+  aspect-ratio: 2 / 3;
+  border-radius: 6px 18px 18px 6px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow:
+    -10px 0 0 rgba(0, 0, 0, 0.45),
+    0 18px 34px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(223, 185, 103, 0.58);
+}
+
+.capa-livro {
+  overflow: hidden;
+}
+
+.capa-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.capa-foto.sem-foto {
+  display: none;
+}
+
+/* Véu escuro para manter o contraste do título sobre a fotografia */
+.capa-livro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.capa-arco {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(223, 185, 103, 0.45);
+  border-radius: 4px 70px 12px 4px;
+  pointer-events: none;
+}
+
+.capa-topo, .capa-rodape {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+  z-index: 1;
+}
+
+.capa-titulo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.12;
+  text-align: center;
+  color: #fff8eb;
+  z-index: 1;
+}
+
+.capa-script {
+  font-family: "Amiri", serif;
+  font-size: 1.45rem;
+  color: var(--ouro-claro);
+  display: block;
+  margin-top: 8px;
+}
+
+.livro-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(43, 91, 74, 0.28);
+  color: var(--aco-claro);
+  border: 1px solid rgba(223, 185, 103, 0.35);
+}
+
+.livro-titulo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  margin: 0 0 8px;
+  line-height: 1.12;
+  color: #fffaf0;
+}
+
+.livro-sub {
+  font-family: "Amiri", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ouro-claro);
+  margin: 0 0 16px;
+}
+
+.livro-sinopse {
+  margin: 0 0 24px;
+  color: var(--aco-claro);
+  max-width: 56ch;
+}
+
+.livro-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-ouro {
+  background: var(--ouro);
+  color: var(--fundo-noite);
+  border-color: var(--ouro-claro);
+  font-weight: 600;
+}
+
+.btn-ouro:hover {
+  background: var(--ouro-claro);
+  color: var(--fundo-noite);
+}
+
+.carrossel-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 16px;
+}
+
+.setas {
+  display: flex;
+  gap: 10px;
+}
+
+.seta {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: var(--superficie-noite);
+  color: var(--ouro-claro);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seta:hover {
+  background: var(--ouro);
+  color: var(--fundo-noite);
+  border-color: var(--ouro-claro);
+}
+
+.indicadores {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ouro);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.ponto.ativo {
+  width: 28px;
+  background: var(--rosa-carmesim);
+  border-color: var(--ouro-claro);
+}
+
+/* Seção de Poemas */
+section.secao {
+  padding: 56px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.2rem;
+  margin: 0;
+  color: #fff6e5;
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filtro-btn.ativo {
+  background: var(--verde-folha);
+  color: #fff8eb;
+  border-color: var(--ouro-claro);
+}
+
+.busca {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--superficie-noite);
+  color: var(--aco-claro);
+  min-width: 210px;
+}
+
+.grade-poemas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.cartao-poema {
+  background: var(--superficie-noite);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-poema:hover {
+  transform: translateY(-3px);
+  border-color: var(--ouro);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.poema-livro {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ouro-claro);
+  font-weight: 600;
+}
+
+.poema-titulo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  margin: 4px 0 10px;
+  color: #fffaf0;
+}
+
+.poema-trecho {
+  font-family: "Amiri", serif;
+  font-size: 1.15rem;
+  white-space: pre-line;
+  color: var(--aco-claro);
+  margin: 0;
+}
+
+/* Modal de leitura em pergaminho claro para conforto prolongado */
+dialog.leitor {
+  width: min(680px, 92vw);
+  border: 2px solid var(--ouro);
+  border-radius: 20px;
+  padding: 32px;
+  background: var(--pergaminho-suave);
+  color: var(--fundo-noite);
+  box-shadow: var(--sombra);
+}
+
+dialog.leitor .poema-livro {
+  color: var(--rosa-carmesim);
+}
+
+dialog.leitor .poema-titulo {
+  color: var(--fundo-noite);
+}
+
+dialog::backdrop {
+  background: rgba(11, 18, 27, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.leitor-verso {
+  font-family: "Amiri", serif;
+  font-size: 1.35rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  margin: 20px 0 28px;
+  color: var(--fundo-noite);
+}
+
+footer {
+  text-align: center;
+  padding: 32px 24px 48px;
+  color: var(--aco-claro);
+  background: var(--fundo-noite);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--bronze);
+}
+
+@media (max-width: 780px) {
+  .slide-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .capa-livro { width: min(260px, 75vw); }
+  .livro-meta, .livro-acoes { justify-content: center; }
+}
